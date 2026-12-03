@@ -114,7 +114,7 @@ export function build(ctx) {
   for (let i = 0; i < 6; i++) { const w = cyl(0.2, 0.2, 0.06, mat("#2a3548"), -4.6 + i * 1.25, 5.2, 1.52, ship); w.rotation.x = Math.PI / 2; } for (let i = 0; i < 9; i++) { const w = cyl(0.17, 0.17, 0.06, mat("#2a3548"), -9.5 + i * 2.4, 3.3, 2.12, ship); w.rotation.x = Math.PI / 2; }
   for (const x of [-3.3, -0.9]) { cyl(0.55, 0.62, 2.6, mat("#c9463b"), x, 8.2, 0, ship); cyl(0.58, 0.58, 0.45, black, x, 9.4, 0, ship); } for (const x of [8.5, -9.5]) { cyl(0.08, 0.12, 7, steel, x, 7.6, 0, ship, 8); }
   const gang = box(1.1, 0.1, 5.4, wood, 2.6, 1.55, -5.1, D); gang.rotation.x = 0.63; for (const s of [-1, 1]) { const r = box(0.05, 0.05, 5.4, steel, 2.6 + s * 0.55, 2.2, -5.1, D); r.rotation.x = 0.63; }
-  crateStack(-3.6, -1.6, D, 3); crateStack(4.8, -1.2, D, 2); for (const x of [-6, -1.6, 6.5]) { cyl(0.2, 0.26, 0.5, black, x, 0.25, -3.5, D); cyl(0.3, 0.3, 0.12, black, x, 0.52, -3.5, D); }
+  crateStack(-3.6, -1.6, D, 3); crateStack(4.8, -1.2, D, 2); for (const x of [-6, -3.1, 6.5]) { cyl(0.2, 0.26, 0.5, black, x, 0.25, -3.5, D); cyl(0.3, 0.3, 0.12, black, x, 0.52, -3.5, D); }
 
   // ===== DESK =====
   const K = set("desk"); const dk = add(new T.Mesh(new T.PlaneGeometry(6, 6), mat(planksHD(), { repeat: [1.6, 1.6] })), 0, 0, 0, K); dk.rotation.x = -Math.PI / 2;
@@ -130,7 +130,7 @@ export function build(ctx) {
   for (let i = 0; i < 7; i++) box(0.5, 0.8, 0.1, hole, -3.9 + i * 1.3, 1.3, 1.82, M); for (const y of [2.6, 3.8]) box(0.5, 0.7, 0.1, hole, -3.6, y, 1.85, M);
   for (const [x, z, s] of [[-4.6, -6, 1], [5.4, -8, 1.2], [-8, -11, 1.3], [9.5, -5, 1]]) { cyl(0.07 * s, 0.17 * s, 2.6 * s, mat("#4a3a30"), x, 1.3 * s, z, H, 7); const b = cyl(0.04, 0.07, 1.1 * s, mat("#4a3a30"), x + 0.35 * s, 2.0 * s, z, H, 6); b.rotation.z = -0.9; }
   for (let r = 0; r < 3; r++) for (let i = 0; i < 9 - r; i++) ball(0.26, mat(i % 2 ? "#b9a57a" : "#a9966c"), -5.6 + i * 0.5 + r * 0.25, 0.15 + r * 0.24, -2.4, H, 1.15, 0.6, 0.8);
-  for (const [w, h, x, y] of [[0.94, 0.02, 5.95, 0.82], [0.94, 0.02, 5.95, 1.97], [0.02, 1.17, 5.48, 1.4], [0.02, 1.17, 6.42, 1.4], [0.14, 0.04, 6.3, 1.42]]) box(w, h, 0.03, oliveD, x, y, 0.01, H);
+  for (const [w, h, x, y] of [[0.94, 0.02, 5.95, 0.69], [0.94, 0.02, 5.95, 1.97], [0.02, 1.3, 5.48, 1.33], [0.02, 1.3, 6.42, 1.33], [0.14, 0.04, 6.3, 1.42]]) box(w, h, 0.03, oliveD, x, y, 0.01, H);
   crateStack(1.7, -1.7, H, 3); crateStack(-1.35, 0.9, H, 1); crateStack(3.6, -2.2, H, 2); truck(7.2, -0.83, 0, H); truck(-9, -6, 0.7, H);
 
   // ===== ZOO =====
@@ -138,10 +138,10 @@ export function build(ctx) {
   const pad = add(new T.Mesh(new T.CircleGeometry(4.6, 48), mat("#cbb48a")), 0, 0.012, -2.8, Z); pad.rotation.x = -Math.PI / 2; pad.castShadow = false;
   const rk = mat("#8f8d92"), rk2 = mat("#a3a0a3"); const rock = (r, x, y, z, sx, sy, sz, m = rk) => { const o = add(new T.Mesh(new T.DodecahedronGeometry(r, 0), m), x, y, z, Z); o.scale.set(sx, sy, sz); o.rotation.y = x * 2; return o; };
   cyl(0.85, 1.15, 0.75, rk2, 0, 0.375, -1.6, Z, 9); rock(1.5, -1.9, 0.8, -4.4, 1.2, 1.1, 0.9); rock(1.7, 1.2, 1.0, -4.9, 1.3, 1.2, 0.9, rk2); rock(0.9, 2.9, 0.4, -3.2, 1, 0.9, 1); rock(0.8, -2.9, 0.3, -2.6, 1, 0.8, 1, rk2);
-  const F0 = W.fence = new T.Group(), SG = W.zsign = new T.Group(), FT = W.ftrees = new T.Group(); Z.add(F0, SG, FT);
+  const F0 = W.fence = new T.Group(), SG = W.zsign = new T.Group(), FT = W.ftrees = new T.Group(); Z.add(F0, SG, FT); SG.position.set(-0.3, -0.55, 0);
   const iron = mat("#2d4a3c"); for (const y of [0.18, 0.98]) box(13, 0.05, 0.05, iron, 0, y, 1.2, F0); for (let i = -32; i <= 32; i++) cyl(0.016, 0.016, 1.04, iron, i * 0.2, 0.52, 1.2, F0, 6); for (const x of [-6.4, -3.2, 3.2, 6.4]) { box(0.28, 1.25, 0.28, rk2, x, 0.62, 1.2, F0); ball(0.16, rk2, x, 1.34, 1.2, F0); }
-  for (const x of [1.15, 2.65]) cyl(0.035, 0.035, 1.7, iron, x, 0.85, 1.75, SG, 8); box(1.8, 0.56, 0.06, mat(signTex("zoosign", "EDINBURGH ZOO", "#2d5a45", "#f3ead0", 640, 200, 70), {}), 1.9, 1.75, 1.78, SG, 1);
-  { const o = add(new T.Mesh(new T.PlaneGeometry(1.74, 0.5), mat(signTex("zoosign", "EDINBURGH ZOO", "#2d5a45", "#f3ead0", 640, 200, 70))), 1.9, 1.75, 1.815, SG); o.castShadow = false; }
+  for (const x of [1.15, 2.65]) cyl(0.035, 0.035, 1.7, iron, x, 0.85, 1.75, SG, 8); box(1.8, 0.56, 0.06, iron, 1.9, 1.75, 1.78, SG, 1);
+  { const o = add(new T.Mesh(new T.PlaneGeometry(1.74, 0.5), new T.MeshBasicMaterial({ map: signTex("zoosign", "EDINBURGH ZOO", "#2d5a45", "#f3ead0", 640, 200, 60) })), 1.9, 1.75, 1.815, SG); o.castShadow = false; }
   for (const [x, z, s] of [[-6.5, -7, 1.5], [6.4, -7.5, 1.7], [-9, -2, 1.4], [9.5, -1, 1.5], [4.5, -10, 1.6], [-4.4, 6.5, 1.3], [-1.2, 9, 1.6], [2.6, 7.5, 1.4], [5.5, 9, 1.7], [-7.5, 9, 1.6]]) tree(x, z, z > 3 ? FT : Z, s, (x + z) % 2 > 0.5 ? "#4f8a3f" : "#629a48");
   ball(16, mat("#6f8a5a"), -6, -3, -46, Z, 1.3, 0.8, 0.7); const cs = mat("#8d8794"); const cas = new T.Group(); cas.position.set(-6, 9.4, -44); Z.add(cas);
   box(9, 2.6, 3, cs, 0, 1, 0, cas); box(2.2, 4.4, 2.6, cs, -3.4, 2, 0, cas); box(2.8, 3.8, 2.6, cs, 2.6, 1.8, 0, cas); for (let i = 0; i < 7; i++) box(0.6, 0.5, 2.8, cs, -4.2 + i * 1.4, 2.5, 0, cas); for (let i = 0; i < 3; i++) { box(0.45, 0.5, 2.6, cs, -4.2 + i * 0.8, 4.4, 0, cas); box(0.5, 0.5, 2.6, cs, 1.5 + i * 1.05, 3.9, 0, cas); }
@@ -168,7 +168,7 @@ const paybook = (open, stamp) => (p) => {
   rect(96, 196, 376, 526, "#bcd3e2", 9); g.save(); g.beginPath(); g.rect(102, 202, 268, 318); g.clip(); g.translate(236 - 300 * 0.82, 350 - 262 * 0.82); g.scale(0.82, 0.82); bearFront(p, { expr: "smile", beret: true }); g.restore(); rect(96, 196, 376, 526, null, 9);
   const row = (k, v, y) => { txt(p, k, 412, y, 30, "#8a744a", "bold", "left"); txt(p, v, 412, y + 50, 56, "#24324a", "bold", "left"); p.stroke([[412, y + 86], [716, y + 86]], 3, "#b7a379"); };
   row("NAME", "WOJTEK", 224); row("RANK", "PRIVATE", 372);
-  txt(p, "UNIT", 100, 590, 30, "#8a744a", "bold", "left"); txt(p, "22nd ARTILLERY SUPPLY", 100, 640, 50, "#24324a", "bold", "left"); p.stroke([[100, 676], [716, 676]], 3, "#b7a379");
+  txt(p, "UNIT", 100, 590, 30, "#8a744a", "bold", "left"); txt(p, "22nd ARTILLERY SUPPLY", 100, 640, 40, "#24324a", "bold", "left"); p.stroke([[100, 676], [716, 676]], 3, "#b7a379");
   txt(p, "SPECIES", 100, 722, 30, "#8a744a", "bold", "left"); txt(p, "BEAR", 100, 772, 50, "#24324a", "bold", "left"); p.stroke([[100, 808], [340, 808]], 3, "#b7a379");
   txt(p, "SIGNED", 400, 722, 30, "#8a744a", "bold", "left"); p.stroke([[400, 908], [716, 908]], 3, "#b7a379");
   if (stamp > 0) paw(p, 560, 822, 1.5 * stamp, "#8c2f39");
@@ -179,7 +179,7 @@ const shell = (p, x, y) => { p.poly([[x - 70, y - 24], [x + 40, y - 24], [x + 96
 const badge = (p) => {
   p.ell(350, 350, 325, 325, "#f6e9c8", 18); p.ell(350, 350, 282, 282, "#b5312f", 10);
   const g = p.g; p.arc(350, 350, 205, 205, 0, 360, 22, "#f6e9c8"); for (const a of [90, 210, 330]) p.stroke([[350, 350], [350 + 205 * Math.cos(a / 57.3), 350 + 205 * Math.sin(a / 57.3)]], 20, "#f6e9c8");
-  g.save(); g.translate(350 - 300 * 0.56, 350 - 570 * 0.56); g.scale(0.56, 0.56); bearSide(p, { phase: 0.2, carry: true, expr: "smile", held: (q, x, y) => shell(q, x + 10, y) }); g.restore();
+  g.save(); g.translate(350 - 300 * 0.56, 350 - 570 * 0.56); g.scale(0.56, 0.56); bearSide(p, { phase: 0.2, carry: true, expr: "smile", held: (q, x, y) => { q.g.save(); q.g.translate(x + 20, y); q.g.scale(1.7, 1.7); shell(q, 0, 0); q.g.restore(); } }); g.restore();
 };
 const rainDraw = (t) => (p) => { for (let i = 0; i < 46; i++) { const x = 30 + hash(i, 1) * 640, y = ((hash(i, 2) * 900 + t * 34) % 900); p.stroke([[x, y], [x - 6, y + 44]], 6, "#8fc3e6"); } };
 const rainCloud = (p) => { for (const [x, y, r] of [[140, 170, 85], [250, 120, 105], [390, 125, 110], [500, 175, 85], [320, 190, 120]]) p.ell(x, y, r, r * 0.78, "#7f8aa0", 12); for (const [x, y, r] of [[140, 170, 82], [250, 120, 102], [390, 125, 107], [500, 175, 82], [320, 185, 120]]) p.ell(x, y, r - 4, r * 0.78 - 4, "#7f8aa0", 0); p.ell(260, 105, 60, 28, "#a0aabd", 0); };
@@ -234,7 +234,7 @@ export function frame(f, ctx, shot = shotAt(f)) {
       if (f >= 326 && f < 344) fx("crumbs", { draw: crumbs((f - 326) / 18), cw: 400, ch: 400, x: 0.02, y: 1.5, z: 0.25, w: 0.6, h: 0.6 });
       man("a", "pol1", 3, { x: 0.74, z: -0.75, expr: f < 324 ? "neutral" : "shock", look: -1, res: 2.6 }); r.dof = { cInf: 9, focus: [0, 1.65, 0] }; break; }
     case 8: {
-      for (let k = 0; k < 5; k++) { const w = walk(f, 340, 0.8, 0.42), x = 2.6 - k * 0.05, z = 3.2 - k * 1.15 - 0.8 * ((f - 356) / 30), up = Math.max(0, -2.9 - z) * 0.72; man("q" + k, ["pol1", "pol3", "pol2", "pol1", "pol2"][k], 3 + k, { x, z, y: up, mode: "march", phase: (w.phase + k * 0.2) % 1, lift: 30, expr: "smile", blob: up < 0.05 }); }
+      for (let k = 0; k < 5; k++) { const w = walk(f, 340, 0.8, 0.42), z = 3.2 - k * 1.15 - 0.8 * ((f - 356) / 30), x = 2.6 + 0.17 * Math.max(0, z + 2.9), up = Math.max(0, -2.9 - z) * 0.72; man("q" + k, ["pol1", "pol3", "pol2", "pol1", "pol2"][k], 3 + k, { x, z, y: up, mode: "march", phase: (w.phase + k * 0.2) % 1, lift: 30, expr: "smile", blob: up < 0.05 }); }
       bear({ expr: "smile", beret: false, look: 0.5, phase: undefined }, { x: 0.75, z: 2.6 }); man("a", "pol2", 12, { x: -0.5, z: 2.7, expr: "smile", look: 1 });
       r.dof = { cInf: 0 }; break; }
     case 9: { const pop = f >= 430 ? back(clamp01((f - 430) / 8)) : 0;
@@ -288,7 +288,7 @@ export function frame(f, ctx, shot = shotAt(f)) {
     case 23: { const fight = f < 1180, pop = f >= 1178 ? back(clamp01((f - 1178) / 9)) : 0;
       if (fight) { const k = f < 1174 ? 1 : 1 - (f - 1174) / 12; fx("fight", { draw: (p) => fightCloud(p, f - 1155, k), cw: 700, ch: 600, x: 0.12 * Math.sin(f * 0.5), y: 1.05 + 0.05 * Math.sin(f * 1.1), z: 0.1, w: 1.95, h: 1.67, rot: 0.06 * Math.sin(f * 0.7) }); r.shake = [0.015 * ((f % 2) * 2 - 1), 0.01 * ((f % 3) - 1), 0]; }
       if (pop) { const s = 0.75 + 0.25 * pop, j = 0.02 * Math.sin((f - 1178) * 0.45), b = { expr: "laugh", L: "hug", R: "hug", look: 0 };
-        bear({ ...b, part: "noarms" }, { x: 0, z: -0.1, size: BS * s, bob: j, res: 2.6 }); for (const [n, o, sd, x] of [["v1", "vet1", 2, -0.29], ["v2", "vet2", 4, 0.29]]) man(n, o, sd, { x, z: 0.1, y: 0.06 + j, size: 0.86 * s, expr: "laugh", lean: -x * 0.35, blob: false });
+        bear({ ...b, part: "noarms" }, { x: 0, z: -0.1, size: BS * s, bob: j, res: 2.6 }); for (const [n, o, sd, x] of [["v1", "vet1", 2, -0.4], ["v2", "vet2", 4, 0.4]]) man(n, o, sd, { x, z: 0.1, y: 0.3 + j, size: 0.86 * s, expr: "laugh", lean: -x * 0.2, blob: false });
         bear({ ...b, part: "arms" }, { name: "arms", x: 0, z: 0.2, size: BS * s * 0.95, bob: j + 0.04, blob: false, res: 2.6 }); puffs(1178, [[-0.8, 0.2, 0.3], [0.8, 0.2, 0.3], [0, 0.12, 0.4]], 22, 1.0); }
       r.dof = { cInf: 5, focus: [0, 1.4, 0.1] }; break; }
   }

@@ -2609,7 +2609,7 @@ const bearMetrics = { adult: { hy: 262, R: 128, ty: 610, ta: 178, tb: 272, leg: 
 const bearArm = (M, name) => {
   const X = M.ta, S = [X * 0.78, M.sh];
   return { hang: [S, [X + 42, M.sh + 120], [X + 18, M.sh + 235]], up: [S, [X + 70, M.sh - 30], [X + 62, M.sh - 190]], salute: [S, [X + 75, M.sh - 40], [M.R * 0.92, M.hy - 0.52 * M.R]],
-    hold: [S, [X + 38, M.sh + 120], [X * 0.32, M.sh + 105]], mouth: [S, [X + 60, M.sh + 60], [M.R * 0.42, M.hy + 0.78 * M.R]], hug: [S, [X + 60, M.sh + 80], [12, M.sh + 120]], lap: [S, [X + 36, M.sh + 130], [X * 0.55, M.sh + 215]] }[name];
+    hold: [S, [X + 38, M.sh + 120], [X * 0.32, M.sh + 105]], mouth: [S, [X + 60, M.sh + 60], [M.R * 0.42, M.hy + 0.78 * M.R]], hug: [[X * 0.82, M.sh + 75], [X + 88, M.sh + 190], [14, M.sh + 190]], lap: [S, [X + 36, M.sh + 130], [X * 0.55, M.sh + 215]] }[name];
 };
 /** upright bear, front view. o: kind "adult"|"cub", pose "stand"|"sit", L/R arm pose names, phase (walk), part "all"|"arms",
  *  beret, stripes 0..1, held(p, hx, hy) (right paw), tilt (deg, head) + bearHead opts */
