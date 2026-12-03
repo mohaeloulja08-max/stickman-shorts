@@ -59,6 +59,6 @@ jobs:
           test "$(ls frames/*.jpg | wc -l)" -eq "$COUNT"
           command -v ffmpeg >/dev/null || { sudo apt-get update -q; sudo apt-get install -y -q ffmpeg; }
           ffmpeg -y -loglevel error -framerate 30 -start_number "$FIRST" -i frames/%05d.jpg -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -movflags +faststart silent.mp4
-          test "$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 silent.mp4)" -eq "$COUNT"
+          test "$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 silent.mp4 | tr -dc 0-9)" -eq "$COUNT"
       - uses: actions/upload-artifact@v4
         with: { name: silent-video, path: silent.mp4, retention-days: 3, compression-level: 0 }
