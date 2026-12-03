@@ -1908,8 +1908,8 @@ export const bodySide = (p, o, opts)=>{
         ];
         far = mode === "march" ? swingArm(rad(30) * nearFwd) : swingArm(0);
     } else {
-        near = swingArm(rad(-30) * nearFwd);
-        far = mode === "march" ? swingArm(rad(30) * nearFwd) : null;
+        near = opts.carry ? [S, [S[0] + 0.1 * HH, S[1] + 0.44 * HH], [S[0] + 0.62 * HH, S[1] + 0.46 * HH]] : swingArm(rad(-30) * nearFwd);
+        far = opts.carry ? null : mode === "march" ? swingArm(rad(30) * nearFwd) : null;
     }
     if (far) {
         p.stroke(curve(far[0], far[1], far[2]), 5.2 * u, farArm);
