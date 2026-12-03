@@ -2619,8 +2619,8 @@ export const bearFront = (p, o = {}) => {
   const arm = (s, name) => { const A = pose(name).map(([ax, ay]) => [x + s * ax, ay]); pawLine(p, A, w); p.dot(A[2][0], A[2][1], w * 0.64); p.dot(A[2][0], A[2][1], w * 0.5, FUR_D); return A[2]; };
   const drawArms = () => {
     const l = arm(-1, o.L), r = arm(1, o.R);
-    if (o.held) { o.held(p, r[0], r[1]); for (const d of [-14, 0, 14]) p.stroke([[r[0] + d - 6, r[1] - 6], [r[0] + d - 9, r[1] + 10]], 15, FUR_D); }
-    if (o.stripes) { const k = o.stripes, sx = x - M.ta * 1.07, sy = M.sh + 74; for (let i = 0; i < 2; i++) p.poly([[-40, 0], [0, 22], [40, 0], [40, 17], [0, 39], [-40, 17]].map(([a, b]) => [sx + a * k, sy + (b + i * 30 - 18) * k]), "#f2d05a", 6); }
+    if (o.held) o.held(p, r[0], r[1]);
+    if (o.stripes) { const k = o.stripes, sx = x - M.ta * 1.07, sy = M.sh + 52; for (let i = 0; i < 2; i++) p.poly([[-40, 0], [0, 22], [40, 0], [40, 17], [0, 39], [-40, 17]].map(([a, b]) => [sx + a * k, sy + (b + i * 30 - 18) * k]), "#f2d05a", 6); }
     return [l, r];
   };
   p.rot = null;
