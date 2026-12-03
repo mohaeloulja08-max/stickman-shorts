@@ -1,0 +1,64 @@
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      range: { description: "Frames a-b (empty = whole story)", default: "", type: string }
+      scale: { description: "1 = 1080x1920, 0.5 = fast preview", default: "1", type: string }
+      jobs: { description: "Parallel jobs (max 20)", default: "20", type: string }
+permissions: { contents: read }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { shards: "${{ steps.p.outputs.shards }}", first: "${{ steps.p.outputs.first }}", count: "${{ steps.p.outputs.count }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env: { RANGE: "${{ inputs.range }}", JOBS: "${{ inputs.jobs }}" }
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          total = int(re.search(r"export const TOTAL\s*=\s*(\d+)", open("web/story.js").read()).group(1))
+          r = os.environ["RANGE"].strip()
+          m = re.fullmatch(r"(\d+)-(\d+)", r) if r else None
+          if r and not m: raise SystemExit("bad range")
+          a, b = (int(m[1]), int(m[2])) if m else (0, total - 1)
+          b = min(b, total - 1); n = b - a + 1
+          if n < 1: raise SystemExit("empty range")
+          j = max(1, min(20, int(os.environ["JOBS"]), n))
+          # interleaved, so slow shots are spread over every job
+          print("shards=" + json.dumps([{"id": k, "frames": ",".join(map(str, range(a + k, b + 1, j)))} for k in range(j)]))
+          print(f"first={a}\ncount={n}")
+          PY
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: { shard: "${{ fromJSON(needs.plan.outputs.shards) }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npx playwright install --with-deps --only-shell chromium
+      - env: { SCALE: "${{ inputs.scale }}", FRAMES: "${{ matrix.shard.frames }}" }
+        run: for t in 1 2 3; do RESUME=1 node render.mjs frames "$FRAMES" && exit 0; sleep 5; done; exit 1
+      - uses: actions/upload-artifact@v4
+        with: { name: "frames-${{ matrix.shard.id }}", path: frames, retention-days: 1, compression-level: 0 }
+      - if: matrix.shard.id == 0
+        uses: actions/upload-artifact@v4
+        with: { name: shots, path: work/shots.json, retention-days: 3 }
+  video:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: "frames-*", path: frames, merge-multiple: true }
+      - env: { FIRST: "${{ needs.plan.outputs.first }}", COUNT: "${{ needs.plan.outputs.count }}" }
+        run: |
+          test "$(ls frames/*.jpg | wc -l)" -eq "$COUNT"
+          command -v ffmpeg >/dev/null || { sudo apt-get update -q; sudo apt-get install -y -q ffmpeg; }
+          ffmpeg -y -loglevel error -framerate 30 -start_number "$FIRST" -i frames/%05d.jpg -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -movflags +faststart silent.mp4
+          test "$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 silent.mp4)" -eq "$COUNT"
+      - uses: actions/upload-artifact@v4
+        with: { name: silent-video, path: silent.mp4, retention-days: 3, compression-level: 0 }
